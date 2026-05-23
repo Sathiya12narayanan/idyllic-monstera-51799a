@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>God Mode Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Orbitron',sans-serif}
+body{background:black;color:white;overflow:hidden}
+
+/* Background */
+canvas{position:fixed;top:0;left:0;z-index:-1}
+
+/* Cinematic intro */
+#intro{
+position:absolute;top:0;left:0;width:100%;height:100%;
+display:flex;justify-content:center;align-items:center;
+flex-direction:column;background:black;z-index:10;
+animation:fadeOut 3s 3s forwards;
+}
+#intro h1{font-size:3rem;letter-spacing:5px;animation:glow 1.5s infinite alternate}
+
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+@keyframes glow{from{text-shadow:0 0 10px #0ff}to{text-shadow:0 0 30px #f0f}}
+
+/* Menu */
+#menu{
+position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+text-align:center;
+}
+.menu-btn{
+display:block;margin:15px;padding:15px 30px;
+border:2px solid cyan;background:transparent;color:white;
+cursor:pointer;transition:0.3s;
+}
+.menu-btn:hover{background:cyan;color:black;transform:scale(1.1)}
+
+/* Sections */
+.section{
+position:absolute;top:0;left:100%;width:100%;height:100%;
+padding:40px;transition:0.6s;
+}
+.section.active{left:0}
+
+/* XP Bar */
+#xp{
+position:fixed;top:10px;left:10px;width:200px;height:10px;
+border:1px solid white;
+}
+#xpFill{height:100%;width:0;background:lime;transition:0.3s}
+
+/* Assistant */
+#assistant{
+position:fixed;bottom:20px;left:20px;
+background:rgba(0,0,0,0.6);padding:15px;border:1px solid cyan;
+max-width:250px;font-size:12px;
+}
+
+/* Music */
+#audioBtn{
+position:fixed;bottom:20px;right:20px;padding:10px;
+cursor:pointer;border:1px solid white;
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div id="intro">
+<h1>ENTER SYSTEM</h1>
+</div>
+
+<div id="xp"><div id="xpFill"></div></div>
+
+<div id="menu">
+<button class="menu-btn" onclick="openSection('summary')">SUMMARY</button>
+<button class="menu-btn" onclick="openSection('skills')">SKILLS</button>
+<button class="menu-btn" onclick="openSection('projects')">PROJECTS</button>
+<button class="menu-btn" onclick="openSection('contact')">CONTACT</button>
+</div>
+
+<div id="summary" class="section">
+<h1>Summary</h1>
+<p>Creative developer with passion for immersive UI experiences.</p>
+</div>
+
+<div id="skills" class="section">
+<h1>Skills</h1>
+<p>HTML, CSS, JS, React, AI Tools</p>
+</div>
+
+<div id="projects" class="section">
+<h1>Projects</h1>
+<p>Anime Portfolio, AI Apps, Interactive UI</p>
+</div>
+
+<div id="contact" class="section">
+<h1>Contact</h1>
+<p>Email: your@email.com</p>
+</div>
+
+<div id="assistant">Welcome Player...</div>
+
+<button id="audioBtn" onclick="toggleAudio()">🎵</button>
+<audio id="bgm" loop>
+<source src="annihilate.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let xp=0;
+function openSection(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+xp+=25; if(xp>100)xp=100;
+document.getElementById('xpFill').style.width=xp+'%';
+updateAssistant(id);
+}
+
+function updateAssistant(id){
+const a=document.getElementById('assistant');
+if(id==='summary')a.innerText='This is your origin story...';
+if(id==='skills')a.innerText='These are your powers...';
+if(id==='projects')a.innerText='Your missions completed...';
+if(id==='contact')a.innerText='Final portal... reach out.';
+}
+
+function toggleAudio(){
+const audio=document.getElementById('bgm');
+if(audio.paused)audio.play(); else audio.pause();
+}
+
+// particles
+const canvas=document.getElementById('bg');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<120;i++){
+particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:Math.random()*1,vy:Math.random()*1});
+}
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+p.x+=p.vx;p.y+=p.vy;
+if(p.x>canvas.width)p.x=0;if(p.y>canvas.height)p.y=0;
+ctx.fillRect(p.x,p.y,2,2);
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+</script>
+
+</body>
+</html>
